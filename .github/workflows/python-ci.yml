@@ -30,5 +30,11 @@ jobs:
       - name: Verify Python Version
         run: python --version
 
+      - name: Install Test Dependencies
+        run: python -m pip install pytest
+
+      - name: Run Unit Tests
+        run: python -m pytest
+
       - name: Execute Python Application
         run: python app/main.py
