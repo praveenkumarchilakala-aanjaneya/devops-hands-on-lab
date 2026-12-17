@@ -1,5 +1,9 @@
-print("Hello Praveen!")
+def main():
+    print("Hello Praveen!")
+    print("Welcome to my DevOps learning journey.")
+    print("Running Python in GitHub Codespaces.")
+    print("Application Version: 1.1.0")
 
-print("My DevOps learning journey has started.")
 
-print("Running Python in GitHub Codespaces.")
+if __name__ == "__main__":
+    main()
