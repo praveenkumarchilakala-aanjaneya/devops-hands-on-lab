@@ -1,4 +1,3 @@
-# Paste the full CI/CD Troubleshooting Case Study markdown here
 CI/CD Troubleshooting Case Study: Resolving Missing Linter Dependency in GitHub Actions
 
 
@@ -40,6 +39,9 @@ Because the job failed at linting, downstream quality and security gates (Run Un
 6. Interview Talking Points (STAR Summary)
 
 • Situation: While building a DevSecOps CI pipeline in GitHub Actions for a Python service, PR #5 failed on Workflow #8 during the automated linting stage.
+
 • Task: Diagnose the exit code 127 failure, restore the CI quality gates without bypassing security or coverage checks, and verify the fix across PR and main branches.
+
 • Action: Analyzed the runner logs, identified that ruff (along with pytest-cov and bandit) was missing from the ephemeral runner's dependency installation step, and updated the workflow configuration to install all required quality/SAST packages deterministically.
+
 • Result: Workflow #9 passed all quality gates on the PR, Workflow #10 succeeded in 24 seconds after merging to main, and the repository now enforces automated linting, test coverage, and static security checks on every change.
