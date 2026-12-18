@@ -1,0 +1,37 @@
+name: Python Docker CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Validate Python syntax
+        run: |
+          python -m compileall -q app
+
+      - name: Build Docker image
+        run: |
+          docker build -t devops-python-app:ci .
+
+      - name: Execute Docker container
+        run: |
+          docker run --rm devops-python-app:ci
