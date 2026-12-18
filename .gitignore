@@ -1,5 +1,16 @@
-__pycache__/
-*.pyc
-.pytest_cache/
+# Python virtual environments
 .venv/
 venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Ruff
+.ruff_cache/

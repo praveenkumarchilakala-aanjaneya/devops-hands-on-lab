@@ -35,6 +35,17 @@ jobs:
 
       - name: Run Unit Tests
         run: python -m pytest
+      - name: Run Ruff Linting
+        run: |
+          ruff check app/ tests/
+
+      - name: Run Unit Tests with Coverage
+        run: |
+          python -m pytest --cov=app --cov-report=term-missing --cov-fail-under=80
+
+      - name: Run Bandit Security Scan
+        run: |
+          bandit -r app/
 
       - name: Execute Python Application
         run: python app/main.py
