@@ -13,7 +13,7 @@ CI/CD Troubleshooting Case Study: Resolving Missing Linter Dependency in GitHub 
 
 During Workflow #8, the pipeline successfully checked out the source code, configured Python, installed base test dependencies, and passed initial unit tests. However, it failed at the Run Ruff Linting step with exit code 127:
 text
-> Run ruff check app/ tests/
+> Run ruff check app/ tests/git 
 /home/runner/work/_temp/62a8cfaa-9cdf-48be-bd10-913bc3b55a04.sh: line 1: ruff: command not found
 Error: Process completed with exit code 127.
 Use code with caution.
