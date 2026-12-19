@@ -1,13 +1,31 @@
-def get_application_version():
-    return "1.1.0"
+from fastapi import FastAPI
+
+APP_VERSION = "1.1.0"
+
+app = FastAPI(
+    title="DevOps Hands-on Lab",
+    description="Python FastAPI Application",
+    version=APP_VERSION
+)
 
 
-def main():
-    print("Hello Praveen!")
-    print("Welcome to my DevOps learning journey.")
-    print("Running Python in GitHub Codespaces.")
-    print(f"Application Version: {get_application_version()}")
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to my DevOps learning journey",
+        "application": "devops-python-app"
+    }
 
 
-if __name__ == "__main__":
-    main()
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy"
+    }
+
+
+@app.get("/version")
+def version():
+    return {
+        "version": APP_VERSION
+    }
