@@ -21,6 +21,11 @@ spec:
         - name: fastapi
           image: devops-fastapi:v1
           imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: fastapi-config
+            - secretRef:
+                name: fastapi-secret
           ports:
             - containerPort: 8000
           resources:
@@ -42,3 +47,15 @@ spec:
               port: 8000
             initialDelaySeconds: 15
             periodSeconds: 10
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            
