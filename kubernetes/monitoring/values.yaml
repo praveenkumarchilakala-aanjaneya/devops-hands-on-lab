@@ -1,3 +1,14 @@
+kubeControllerManager:
+  enabled: false
+
+kubeScheduler:
+  enabled: false
+
+kubeEtcd:
+  enabled: false
+
+kubeProxy:
+  enabled: false
 prometheus:
   prometheusSpec:
     retention: 24h
