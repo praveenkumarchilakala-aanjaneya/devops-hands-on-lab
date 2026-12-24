@@ -1,0 +1,57 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+
+metadata:
+  name: devops-lab-container-restart-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+
+spec:
+  groups:
+    - name: devops-lab.container-restarts
+      interval: 30s
+
+      rules:
+        - alert: DevOpsLabContainerRestartDetected
+          expr: |
+            increase(
+              kube_pod_container_status_restarts_total{
+                namespace="devops-lab"
+              }[15m]
+            ) > 0
+
+          for: 1m
+
+          labels:
+            severity: warning
+            team: devops
+
+          annotations:
+            summary: "Container restart detected"
+            description: >-
+              Container {{ $labels.container }}
+              in pod {{ $labels.pod }}
+              has an increasing restart count.
+
+        - alert: DevOpsLabFrequentContainerRestarts
+          expr: |
+            increase(
+              kube_pod_container_status_restarts_total{
+                namespace="devops-lab"
+              }[15m]
+            ) > 2
+
+          for: 2m
+
+          labels:
+            severity: critical
+            team: devops
+
+          annotations:
+            summary: "Frequent container restarts"
+            description: >-
+              Container {{ $labels.container }}
+              in pod {{ $labels.pod }}
+              has experienced multiple restarts
+              during the previous 15 minutes.
