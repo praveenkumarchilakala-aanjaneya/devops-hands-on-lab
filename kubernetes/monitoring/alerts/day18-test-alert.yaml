@@ -1,0 +1,27 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+
+metadata:
+  name: day18-webhook-test-alert
+  namespace: monitoring
+  labels:
+    release: monitoring
+
+spec:
+  groups:
+    - name: day18.webhook.testing
+      interval: 30s
+
+      rules:
+        - alert: Day18WebhookNotificationTest
+          expr: vector(1)
+          for: 1m
+
+          labels:
+            severity: warning
+            team: devops
+            namespace: devops-lab
+
+          annotations:
+            summary: "Day 18 webhook notification test"
+            description: "Testing Prometheus to Alertmanager webhook notification delivery."

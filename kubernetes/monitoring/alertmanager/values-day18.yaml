@@ -1,0 +1,30 @@
+alertmanager:
+  enabled: true
+
+  config:
+    global:
+      resolve_timeout: 5m
+
+    route:
+      group_by:
+        - namespace
+        - alertname
+
+      group_wait: 10s
+      group_interval: 1m
+      repeat_interval: 1h
+
+      receiver: devops-webhook
+
+      routes:
+        - matchers:
+            - alertname = "Watchdog"
+          receiver: "null"
+
+    receivers:
+      - name: "null"
+
+      - name: devops-webhook
+        webhook_configs:
+          - url: http://alert-webhook.monitoring.svc.cluster.local:5001/
+            send_resolved: true
