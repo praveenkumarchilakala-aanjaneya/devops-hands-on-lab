@@ -152,13 +152,13 @@ python -m py_compile \
 Created the Dockerfile:
 
 FROM python:3.12-slim
- 
+
 WORKDIR /app
- 
+
 COPY server.py .
- 
+
 EXPOSE 5001
- 
+
 CMD ["python", "-u", "server.py"]
 
 Built the image:
@@ -239,21 +239,21 @@ route:
   group_by:
     - namespace
     - alertname
- 
+
   group_wait: 10s
   group_interval: 1m
   repeat_interval: 1h
- 
+
   receiver: devops-webhook
- 
+
   routes:
     - matchers:
         - alertname = "Watchdog"
       receiver: "null"
- 
+
 receivers:
   - name: "null"
- 
+
   - name: devops-webhook
     webhook_configs:
       - url: http://alert-webhook.monitoring.svc.cluster.local:5001/
