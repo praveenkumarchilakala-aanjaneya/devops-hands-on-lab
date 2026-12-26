@@ -106,3 +106,10 @@ FastAPI health checks:
 
 This configuration is intended for a local Kind learning lab,
 not a production high-availability environment.
+
+## Installation and Troubleshooting
+
+For detailed installation instructions, actual errors,
+root-cause analysis, fixes, and validation evidence, see:
+
+TROUBLESHOOTING.md
