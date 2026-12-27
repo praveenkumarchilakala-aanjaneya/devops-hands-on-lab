@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oom-demo
+  namespace: day20-troubleshooting
+  labels:
+    app: oom-demo
+spec:
+  restartPolicy: Always
+  containers:
+    - name: memory-app
+      image: python:3.12-slim
+      command:
+        - python
+        - -c
+        - |
+          import time
+          print("Starting memory allocation", flush=True)
+          data = bytearray(16 * 1024 * 1024)
+          print("Memory allocated", flush=True)
+          time.sleep(3600)
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 64Mi
