@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: availability-demo
+  namespace: day27-availability
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: availability-demo
+  template:
+    metadata:
+      labels:
+        app: availability-demo
+    spec:
+      terminationGracePeriodSeconds: 40
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - "echo 'preStop hook started'; sleep 10"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
