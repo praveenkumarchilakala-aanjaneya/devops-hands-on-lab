@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: day26-limit-range
+  namespace: day26-resource-lab
+spec:
+  limits:
+    - type: Container
+      min:
+        cpu: "50m"
+        memory: "32Mi"
+      max:
+        cpu: "300m"
+        memory: "256Mi"
+      defaultRequest:
+        cpu: "100m"
+        memory: "64Mi"
+      default:
+        cpu: "200m"
+        memory: "128Mi"
